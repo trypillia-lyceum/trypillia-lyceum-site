@@ -1,0 +1,107 @@
+---
+import { getSchoolYear } from '../../lib/content';
+const y = await getSchoolYear();
+---
+
+<section id="year" class="container year" aria-labelledby="year-title">
+  <h2 id="year-title" class="page-title">Структура {y.year} навчального року</h2>
+  {y.intro && <p class="intro">{y.intro}</p>}
+  {
+    y.semesters.length > 0 && (
+      <ul class="row">
+        {y.semesters.map((s, i) => (
+          <li class:list={['sem', i % 2 === 0 ? 'sem--accent' : 'sem--dark']}>
+            <span class="label">{s.name}</span>
+            <strong>{s.dates}</strong>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    y.holidays.length > 0 && (
+      <>
+        <h3>Канікули</h3>
+        <ul class="row">
+          {y.holidays.map((h) => (
+            <li class="card hol">
+              <span class="hol-name">{h.name}</span>
+              <span class="hol-dates">{h.dates}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</section>
+
+<style>
+  .year {
+    padding-top: 64px;
+    padding-bottom: 88px;
+  }
+  h2 {
+    margin-bottom: 8px;
+  }
+  .intro {
+    margin-bottom: 24px;
+    color: var(--c-text-2);
+  }
+  .row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .sem {
+    flex: 1 1 260px;
+    min-width: 0;
+    color: #fff;
+    border-radius: var(--r-lg);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sem--accent {
+    background: var(--c-accent);
+  }
+  .sem--dark {
+    background: var(--c-dark);
+  }
+  .label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .sem strong {
+    font-family: var(--f-head);
+    font-weight: 500;
+    font-size: 21px;
+  }
+  h3 {
+    margin: 28px 0 14px;
+    font-weight: 500;
+    font-size: 19px;
+  }
+  .hol {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hol-name {
+    font-weight: 700;
+    color: var(--c-accent);
+  }
+  .hol-dates {
+    font-size: 18px;
+    font-weight: 600;
+  }
+</style>

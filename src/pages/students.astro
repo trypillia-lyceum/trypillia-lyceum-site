@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Schedule from '../components/students/Schedule.astro';
+import Bells from '../components/students/Bells.astro';
+import Bus from '../components/students/Bus.astro';
+import SchoolYear from '../components/students/SchoolYear.astro';
+import { getSchoolYear } from '../lib/content';
+
+const y = await getSchoolYear();
+const lead = `Розклад уроків і дзвінків, шкільний автобус та структура ${y.year} навчального року.`;
+const sections = [
+  { href: '#lessons', label: 'Розклад уроків' },
+  { href: '#bells', label: 'Розклад дзвінків' },
+  { href: '#bus', label: 'Шкільний автобус' },
+  { href: '#year', label: 'Навчальний рік' },
+];
+---
+
+<BaseLayout title="Учням і батькам" description={lead}>
+  <PageHero title="Учням і батькам" {lead} crumbs={[{ label: 'Учням і батькам' }]}>
+    <nav aria-label="Розділи сторінки" class="jump">
+      {
+        sections.map((s) => (
+          <a href={s.href} class="pill-link">
+            {s.label}
+          </a>
+        ))
+      }
+    </nav>
+  </PageHero>
+  <Schedule />
+  <Bells />
+  <Bus />
+  <SchoolYear />
+</BaseLayout>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 8px;
+  }
+</style>

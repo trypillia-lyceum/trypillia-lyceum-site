@@ -1,0 +1,140 @@
+---
+import Icon from '../Icon.astro';
+import { getBus } from '../../lib/content';
+const bus = await getBus();
+---
+
+<section id="bus" class="container bus" aria-labelledby="bus-title">
+  <div class="head">
+    <h2 id="bus-title" class="page-title">Шкільний автобус</h2>
+    {bus.note && <span class="note">{bus.note}</span>}
+  </div>
+  {
+    bus.shifts.map((s) => (
+      <div class="shift">
+        <h3>{s.title}</h3>
+        <div class="drivers">
+          {s.drivers.map((d) => (
+            <div class="card driver">
+              <span class="who">
+                <Icon name="bus" size={26} />
+                <strong>Водій: {d.driver}</strong>
+              </span>
+              {d.pickup.length > 0 && (
+                <>
+                  <h4>Підвіз</h4>
+                  <ul>
+                    {d.pickup.map((p) => (
+                      <li>
+                        <span class="t accent">{p.time}</span>
+                        <span>{p.route}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {d.dropoff.length > 0 && (
+                <>
+                  <h4 class="gap">Розвіз</h4>
+                  <ul>
+                    {d.dropoff.map((p) => (
+                      <li>
+                        <span class="t">{p.time}</span>
+                        <span>{p.route}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .bus {
+    padding-top: 64px;
+    padding-bottom: 24px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 24px;
+  }
+  .note {
+    font-size: 15px;
+    color: var(--c-text-3);
+  }
+  .shift + .shift {
+    margin-top: 28px;
+  }
+  h3 {
+    margin: 0 0 14px;
+    font-weight: 500;
+    font-size: 19px;
+  }
+  .drivers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .driver {
+    flex: 1 1 340px;
+    min-width: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .who strong {
+    font-size: 17px;
+  }
+  h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+  h4.gap {
+    padding-top: 6px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  li {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .t {
+    flex: 0 0 56px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .t.accent {
+    color: var(--c-accent);
+  }
+  @media (max-width: 640px) {
+    .driver {
+      padding: 20px;
+    }
+  }
+</style>

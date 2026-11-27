@@ -1,0 +1,103 @@
+---
+import AlarmRules from '../AlarmRules.astro';
+import { getBells } from '../../lib/content';
+import { lessonTime } from '../../lib/schedule';
+
+const bells = await getBells();
+const shifts = [
+  { ...bells.shift1, color: 'var(--c-accent)' },
+  { ...bells.shift2, color: 'var(--c-shift-2)' },
+].filter((s) => s.lessons.length > 0);
+---
+
+<section id="bells" class="container bells" aria-labelledby="bells-title">
+  <h2 id="bells-title" class="page-title">Розклад дзвінків</h2>
+  <div class="shifts">
+    {
+      shifts.map((s) => (
+        <div class="card shift">
+          <span class="eyebrow" style={`color:${s.color}`}>
+            {s.title}
+          </span>
+          {s.classesLabel && <h3>{s.classesLabel}</h3>}
+          <ol>
+            {s.lessons.map((l, i) => (
+              <li>
+                <span class="n">{i + 1}</span>
+                <span class="time">{lessonTime(l)}</span>
+                {l.breakMinutes != null && l.breakMinutes > 0 && <span class="break">перерва {l.breakMinutes} хв</span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+  </div>
+  <AlarmRules variant="compact" />
+</section>
+
+<style>
+  .bells {
+    padding-top: 64px;
+    padding-bottom: 24px;
+  }
+  h2 {
+    margin-bottom: 24px;
+  }
+  .shifts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .shift {
+    flex: 1 1 360px;
+    min-width: 0;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  h3 {
+    margin: 0 0 12px;
+    font-weight: 500;
+    font-size: 22px;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-top: 1px solid var(--c-line-soft);
+  }
+  .n {
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: var(--r-pill);
+    background: var(--c-bg-band);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .time {
+    flex: 1 1 auto;
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .break {
+    font-size: 13px;
+    color: var(--c-text-3);
+  }
+  @media (max-width: 640px) {
+    .shift {
+      padding: 22px 20px;
+    }
+  }
+</style>
