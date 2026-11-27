@@ -1,0 +1,22 @@
+---
+/** Велика напівпрозора спіраль у кутку темних блоків. */
+import { BIG_SPIRAL } from '../../lib/ornaments';
+interface Props {
+  size?: number;
+  /** CSS-позиція, наприклад "right: -60px; bottom: -70px" */
+  position?: string;
+}
+const { size = 220, position = 'right: -60px; bottom: -70px' } = Astro.props;
+---
+
+<svg class="big-spiral" width={size} height={size} viewBox="0 0 120 120" aria-hidden="true" style={position}>
+  <path d={BIG_SPIRAL} fill="none" stroke="var(--c-accent-on-dark)" stroke-width="3" stroke-linecap="round"></path>
+</svg>
+
+<style>
+  .big-spiral {
+    position: absolute;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+</style>

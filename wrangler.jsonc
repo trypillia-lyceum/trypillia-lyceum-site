@@ -1,0 +1,16 @@
+// Налаштування Cloudflare Worker.
+// Статичні сторінки віддаються як assets, а Worker обробляє лише адмінку Keystatic.
+// Секрети (KEYSTATIC_*) тут НЕ зберігаються — їх задають у панелі Cloudflare:
+// Workers & Pages → trypillia-lyceum-site → Settings → Variables and Secrets.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "trypillia-lyceum-site",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

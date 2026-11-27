@@ -1,0 +1,16 @@
+# збірка
+dist/
+.astro/
+.wrangler/
+node_modules/
+
+# секрети й локальні змінні — НІКОЛИ не комітити
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# системне
+.DS_Store
+*.log

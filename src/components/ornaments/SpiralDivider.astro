@@ -1,0 +1,23 @@
+---
+/** Горизонтальний розділювач: лінія — спіраль — лінія. */
+import SpiralMark from './SpiralMark.astro';
+---
+
+<div class="divider container" aria-hidden="true">
+  <span class="line"></span>
+  <SpiralMark />
+  <span class="line"></span>
+</div>
+
+<style>
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .line {
+    flex: 1 1 0;
+    height: 1px;
+    background: var(--c-line-strong);
+  }
+</style>

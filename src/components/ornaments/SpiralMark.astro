@@ -1,0 +1,25 @@
+---
+/** Подвійна спіраль із крапками по боках — для розділювачів і порожніх станів. */
+interface Props {
+  width?: number;
+  height?: number;
+  strokeWidth?: number;
+  dots?: boolean;
+}
+const { width = 120, height = 40, strokeWidth = 3, dots = true } = Astro.props;
+import { DOUBLE_SPIRAL } from '../../lib/ornaments';
+---
+
+<svg {width} {height} viewBox="0 0 120 40" aria-hidden="true">
+  <g transform="translate(-2 -40)">
+    <path d={DOUBLE_SPIRAL} fill="none" stroke="var(--c-accent)" stroke-width={strokeWidth} stroke-linecap="round"></path>
+  </g>
+  {
+    dots && (
+      <>
+        <circle cx="10" cy="20" r="3" fill="var(--c-accent)" />
+        <circle cx="110" cy="20" r="3" fill="var(--c-accent)" />
+      </>
+    )
+  }
+</svg>

@@ -1,0 +1,50 @@
+---
+/**
+ * Логотип «Сонце знань» (затверджений варіант 5): трипільське сонце-спіраль над відкритою книгою.
+ * variant="full"  — для світлого фону (шапка): біле коло з темною обвідкою, 7 променів, книга з корінцем.
+ * variant="solid" — для темного фону (підвал): теракотове коло, світлі лінії, спрощена книга.
+ */
+interface Props {
+  variant?: 'full' | 'solid';
+  size?: number;
+  label?: string;
+}
+const { variant = 'full', size = 52, label } = Astro.props;
+const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' as const };
+---
+
+{
+  variant === 'full' ? (
+    <svg width={size} height={size} viewBox="0 0 120 120" {...a11y}>
+      <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#1C2230" stroke-width="4.5" />
+      <path d="M63 56 A3 3 0 0 1 57 56 A6 6 0 0 1 69 56 A9 9 0 0 1 51 56 A12 12 0 0 1 75 56" fill="none" stroke="#A3461F" stroke-width="4.5" stroke-linecap="round" />
+      <g stroke="#A3461F" stroke-width="4.5" stroke-linecap="round">
+        <path d="M39 56 L31 56" />
+        <path d="M41.8 45.5 L34.9 41.5" />
+        <path d="M49.5 37.8 L45.5 30.9" />
+        <path d="M60 35 L60 27" />
+        <path d="M70.5 37.8 L74.5 30.9" />
+        <path d="M78.2 45.5 L85.1 41.5" />
+        <path d="M81 56 L89 56" />
+      </g>
+      <g fill="none" stroke="#1C2230" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 78 Q42 70 60 78 Q78 70 96 78" />
+        <path d="M24 87 Q42 79 60 87 Q78 79 96 87" />
+        <path d="M60 78 L60 87" />
+      </g>
+    </svg>
+  ) : (
+    <svg width={size} height={size} viewBox="0 0 120 120" {...a11y}>
+      <circle cx="60" cy="60" r="56" fill="#A3461F" />
+      <path d="M63 56 A3 3 0 0 1 57 56 A6 6 0 0 1 69 56 A9 9 0 0 1 51 56 A12 12 0 0 1 75 56" fill="none" stroke="#F7F4EE" stroke-width="5" stroke-linecap="round" />
+      <g stroke="#F7F4EE" stroke-width="5" stroke-linecap="round">
+        <path d="M39 56 L31 56" />
+        <path d="M49.5 37.8 L45.5 30.9" />
+        <path d="M60 35 L60 27" />
+        <path d="M70.5 37.8 L74.5 30.9" />
+        <path d="M81 56 L89 56" />
+      </g>
+      <path d="M24 82 Q42 74 60 82 Q78 74 96 82" fill="none" stroke="#F7F4EE" stroke-width="5" stroke-linecap="round" />
+    </svg>
+  )
+}

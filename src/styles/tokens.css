@@ -1,0 +1,49 @@
+/* Дизайн-токени Трипільського ліцею. Усі кольори й розміри беруться звідси. */
+:root {
+  /* Фони */
+  --c-bg: #f7f4ee;
+  --c-bg-band: #f2ede3;
+  --c-surface: #ffffff;
+  --c-dark: #1c2230;
+  --c-dark-line: #343b4c;
+
+  /* Рамки */
+  --c-line: #e2dbce;
+  --c-line-strong: #d6cdbd;
+  --c-line-soft: #ede7dc;
+  --c-line-dashed: #c9bfae;
+
+  /* Текст */
+  --c-text: #1c2230;
+  --c-text-2: #3d4250;
+  --c-text-3: #5a5f6b;
+  --c-on-dark: #e9e4da;
+  --c-on-dark-strong: #f7f4ee;
+  --c-on-dark-muted: #b9b3a8;
+
+  /* Акценти */
+  --c-accent: #a3461f;
+  --c-accent-on-dark: #f0b48f;
+  --c-shift-2: #2b4c8c;
+
+  /* Шрифти */
+  --f-head: 'Unbounded', system-ui, sans-serif;
+  --f-body: 'Manrope', system-ui, sans-serif;
+
+  /* Розміри */
+  --container: 1200px;
+  --gutter: 24px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 24px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+  --shadow-photo: 0 18px 40px rgba(28, 34, 48, 0.18);
+  --shadow-card: 0 12px 30px rgba(28, 34, 48, 0.12);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+}
