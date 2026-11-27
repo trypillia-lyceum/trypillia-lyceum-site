@@ -1,0 +1,74 @@
+---
+/** Шапка внутрішньої сторінки: хлібні крихти, заголовок, підзаголовок і стрічка зі спіралей. */
+import SpiralStrip from '../ornaments/SpiralStrip.astro';
+interface Props {
+  title: string;
+  lead?: string | null;
+  crumbs?: { href?: string; label: string }[];
+}
+const { title, lead, crumbs = [] } = Astro.props;
+const trail = [{ href: '/', label: 'Головна' }, ...crumbs];
+---
+
+<section class="hero container">
+  <nav aria-label="Ви тут" class="crumbs">
+    <ol>
+      {
+        trail.map((c, i) => (
+          <li>
+            {c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+  <h1>{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</section>
+<SpiralStrip />
+
+<style>
+  .hero {
+    padding-top: 56px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .crumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--c-text-3);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    padding-inline: 0.4em;
+  }
+  .crumbs a {
+    color: var(--c-text-3);
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+  }
+  .lead {
+    font-size: 19px;
+    color: var(--c-text-2);
+    max-width: 40rem;
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 36px;
+      padding-bottom: 28px;
+    }
+    .lead {
+      font-size: 17px;
+    }
+  }
+</style>

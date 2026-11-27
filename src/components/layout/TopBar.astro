@@ -1,0 +1,45 @@
+---
+import { getSettings } from '../../lib/content';
+import { telHref } from '../../lib/format';
+const s = await getSettings();
+---
+
+<div class="topbar on-dark">
+  <div class="container inner">
+    <div class="contacts">
+      {s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
+      {s.phone && <a href={telHref(s.phone)}>{s.phone}</a>}
+      <span>{s.address}</span>
+    </div>
+    {s.facebookUrl && <a href={s.facebookUrl} rel="noopener">Ми у Facebook →</a>}
+  </div>
+</div>
+
+<style>
+  .topbar {
+    background: var(--c-dark);
+    color: var(--c-on-dark);
+    font-size: 14px;
+  }
+  .inner {
+    padding-block: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+  a {
+    color: var(--c-on-dark);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--c-accent-on-dark);
+    text-decoration: underline;
+  }
+</style>

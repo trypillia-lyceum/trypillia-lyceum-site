@@ -1,0 +1,138 @@
+---
+import Logo from '../Logo.astro';
+import WaveBand from '../ornaments/WaveBand.astro';
+import { getSettings } from '../../lib/content';
+import { telHref } from '../../lib/format';
+
+interface Props {
+  /** full — великий підвал головної; compact — короткий для внутрішніх сторінок */
+  variant?: 'full' | 'compact';
+}
+const { variant = 'compact' } = Astro.props;
+const s = await getSettings();
+const year = new Date().getFullYear();
+// "Трипільський ліцей Української міської ради…" → "Української міської ради…"
+const ownerFull = s.fullName.startsWith(s.shortName) ? s.fullName.slice(s.shortName.length).trim() : s.fullName;
+---
+
+<footer class="footer on-dark">
+  <WaveBand />
+  {
+    variant === 'full' ? (
+      <>
+        <div class="container full">
+          <div class="col col-brand">
+            <span class="brand">
+              <Logo variant="solid" size={48} />
+              <span class="brand-name">{s.shortName}</span>
+            </span>
+            <span class="owner">{ownerFull}</span>
+          </div>
+          <div class="col">
+            <span class="eyebrow">Контакти</span>
+            {s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
+            {s.phone && <a href={telHref(s.phone)}>{s.phone}</a>}
+            <span>{s.address}</span>
+            {s.region && <span>{s.region}</span>}
+          </div>
+          <nav class="col" aria-label="Розділи сайту">
+            <span class="eyebrow">Розділи</span>
+            <a href="/team">Колектив</a>
+            <a href="/news">Новини</a>
+            <a href="/docs">Документи</a>
+            <a href="/students">Учням і батькам</a>
+            {s.facebookUrl && <a href={s.facebookUrl} rel="noopener">Facebook</a>}
+          </nav>
+        </div>
+        <div class="container copy">© {year} {s.shortName}</div>
+      </>
+    ) : (
+      <div class="container compact">
+        <span class="brand-name small">{s.shortName}</span>
+        <span>
+          {s.address}
+          {s.email && (
+            <>
+              {' · '}
+              <a href={`mailto:${s.email}`}>{s.email}</a>
+            </>
+          )}
+          {s.phone && (
+            <>
+              {' · '}
+              <a href={telHref(s.phone)}>{s.phone}</a>
+            </>
+          )}
+        </span>
+      </div>
+    )
+  }
+</footer>
+
+<style>
+  .footer {
+    background: var(--c-dark);
+    color: var(--c-on-dark);
+  }
+  a {
+    color: var(--c-on-dark-strong);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--c-accent-on-dark);
+    text-decoration: underline;
+  }
+  .full {
+    padding-top: 64px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .col {
+    flex: 1 1 200px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .col-brand {
+    flex: 2 1 320px;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-name {
+    font-family: var(--f-head);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--c-on-dark-strong);
+  }
+  .brand-name.small {
+    font-size: 16px;
+  }
+  .owner {
+    max-width: 26rem;
+  }
+  .eyebrow {
+    color: var(--c-accent-on-dark);
+  }
+  .copy {
+    padding-top: 20px;
+    padding-bottom: 32px;
+    border-top: 1px solid var(--c-dark-line);
+    font-size: 14px;
+    color: var(--c-on-dark-muted);
+  }
+  .compact {
+    padding-block: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    justify-content: space-between;
+    font-size: 15px;
+  }
+</style>
