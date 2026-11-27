@@ -1,0 +1,232 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import building from '../assets/images/building.jpg';
+import { getSettings } from '../lib/content';
+import { telHref } from '../lib/format';
+
+const s = await getSettings();
+const mapQuery = s.mapQuery || s.address;
+// Вбудована карта Google без ключа API
+const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&hl=uk&output=embed`;
+---
+
+<BaseLayout title="Контакти" description={`${s.fullName}. ${s.address}, ${s.region ?? ''}`}>
+  <PageHero title="Контакти" lead={s.fullName} crumbs={[{ label: 'Контакти' }]} />
+
+  <section class="container layout">
+    <div class="card info">
+      <h2>Як нас знайти</h2>
+      <dl>
+        <div class="row">
+          <Icon name="pin" size={26} />
+          <div>
+            <dt>Адреса</dt>
+            <dd>
+              <strong>{s.address}</strong>
+              {s.region && <span class="muted">{s.region}</span>}
+            </dd>
+          </div>
+        </div>
+        {
+          s.phone && (
+            <div class="row">
+              <Icon name="phone" size={26} />
+              <div>
+                <dt>Телефон</dt>
+                <dd>
+                  <a href={telHref(s.phone)} class="big-link">
+                    {s.phone}
+                  </a>
+                </dd>
+              </div>
+            </div>
+          )
+        }
+        {
+          s.email && (
+            <div class="row">
+              <Icon name="mail" size={26} />
+              <div>
+                <dt>Електронна пошта</dt>
+                <dd>
+                  <a href={`mailto:${s.email}`} class="big-link">
+                    {s.email}
+                  </a>
+                </dd>
+              </div>
+            </div>
+          )
+        }
+        {
+          s.facebookUrl && (
+            <div class="row">
+              <Icon name="facebook" size={26} />
+              <div>
+                <dt>Соцмережі</dt>
+                <dd>
+                  <a href={s.facebookUrl} class="big-link" rel="noopener">
+                    Група ліцею у Facebook
+                  </a>
+                </dd>
+              </div>
+            </div>
+          )
+        }
+      </dl>
+      <Image src={building} alt="Будівля Трипільського ліцею" widths={[400, 700]} sizes="(max-width: 860px) 100vw, 480px" class="photo" />
+    </div>
+
+    <div class="map-col">
+      <div class="map">
+        <iframe
+          src={embedSrc}
+          title={`Карта: ${s.shortName}, ${s.address}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+      <div class="card map-card">
+        <span class="place">
+          <strong>{s.shortName}</strong>
+          <span>{s.address}</span>
+        </span>
+        {
+          s.mapsUrl && (
+            <a href={s.mapsUrl} class="btn btn--dark btn--sm" rel="noopener">
+              Відкрити в Google Maps →
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .layout {
+    padding-top: 56px;
+    padding-bottom: 88px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .info {
+    flex: 1 1 360px;
+    min-width: 0;
+    border-radius: var(--r-xl);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  h2 {
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 24px;
+  }
+  dl {
+    margin: 0;
+  }
+  .row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-top: 1px solid var(--c-line-soft);
+  }
+  .row :global(svg) {
+    flex: 0 0 26px;
+    margin-top: 2px;
+  }
+  dt {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+  dd {
+    margin: 2px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  dd strong {
+    font-size: 17px;
+  }
+  .muted {
+    color: var(--c-text-2);
+  }
+  .big-link {
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .big-link:hover {
+    text-decoration: underline;
+  }
+  .photo {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center 60%;
+    border-radius: 18px;
+    margin-top: 12px;
+  }
+  .map-col {
+    flex: 1.3 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .map {
+    flex: 1 1 auto;
+    min-height: 460px;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    background: #ede6d8;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    border: 0;
+  }
+  .map-card {
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .place {
+    display: flex;
+    flex-direction: column;
+  }
+  .place strong {
+    font-family: var(--f-head);
+    font-weight: 500;
+    font-size: 16px;
+  }
+  .place span {
+    font-size: 14px;
+    color: var(--c-text-3);
+  }
+  @media (max-width: 640px) {
+    .info {
+      padding: 22px 20px;
+    }
+    .map,
+    iframe {
+      min-height: 340px;
+    }
+  }
+</style>

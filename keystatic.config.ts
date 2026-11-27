@@ -240,7 +240,10 @@ export default config({
         }),
         facebookUrl: fields.url({ label: 'Посилання на Facebook' }),
         mapsUrl: fields.url({ label: 'Посилання на Google Maps' }),
-        mapQuery: fields.text({ label: 'Адреса для карти', description: 'Що шукати на вбудованій карті' }),
+        mapQuery: fields.text({
+          label: 'Точка на карті',
+          description: 'Координати з Google Maps (наприклад 50.117034,30.7837983) або адреса. Координати точніші.',
+        }),
         antiCorruptionUrl: fields.url({ label: 'Посилання «Повідомити про корупцію»' }),
       },
     }),

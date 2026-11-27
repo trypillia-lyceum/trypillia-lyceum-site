@@ -1,0 +1,68 @@
+---
+import Icon from '../Icon.astro';
+import { docHref, isExternal } from '../../lib/format';
+
+interface Props {
+  title: string;
+  tag?: string | null;
+  description?: string | null;
+  link?: string | null;
+  file?: string | null;
+  actionLabel?: string | null;
+  soon: boolean;
+}
+const d = Astro.props;
+const href = docHref(d);
+const soon = d.soon || !href;
+---
+
+<article class="card doc">
+  <div class="top">
+    <Icon name="doc" size={40} strokeWidth={1.6} />
+    {d.tag && <span class="tag">{d.tag}</span>}
+  </div>
+  <h3>{d.title}</h3>
+  {d.description && <p>{d.description}</p>}
+  {
+    soon ? (
+      <span class="btn btn--soon">Незабаром</span>
+    ) : (
+      <a href={href} class="btn btn--dark btn--sm" rel={isExternal(href) ? 'noopener' : undefined}>
+        {d.actionLabel || 'Переглянути'} →<span class="visually-hidden">: {d.title}</span>
+      </a>
+    )
+  }
+</article>
+
+<style>
+  .doc {
+    height: 100%;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h3 {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  p {
+    color: var(--c-text-2);
+    flex: 1 1 auto;
+  }
+  .btn {
+    align-self: flex-start;
+  }
+  @media (max-width: 640px) {
+    .doc {
+      padding: 22px;
+    }
+  }
+</style>

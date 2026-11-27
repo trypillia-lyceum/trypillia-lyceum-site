@@ -4,11 +4,12 @@ interface Props {
   name: 'calendar' | 'bell' | 'bus' | 'doc' | 'pin' | 'mail' | 'facebook' | 'phone' | 'download';
   size?: number;
   strokeWidth?: number;
+  color?: string;
 }
-const { name, size = 32, strokeWidth = 1.8 } = Astro.props;
+const { name, size = 32, strokeWidth = 1.8, color = 'var(--c-accent)' } = Astro.props;
 ---
 
-<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" stroke-width={strokeWidth} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} stroke-width={strokeWidth} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   {
     name === 'calendar' && (
       <>

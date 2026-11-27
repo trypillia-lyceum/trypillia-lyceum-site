@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import DocumentCard from '../components/docs/DocumentCard.astro';
+import OrdersList from '../components/docs/OrdersList.astro';
+import AntiCorruption from '../components/docs/AntiCorruption.astro';
+import { getDocuments } from '../lib/content';
+
+const docs = await getDocuments();
+const lead = 'Тут ви можете ознайомитись із ключовими документами, які регламентують діяльність нашого закладу освіти.';
+---
+
+<BaseLayout title="Документи" description={lead}>
+  <PageHero title="Прозорість діяльності" {lead} crumbs={[{ label: 'Документи' }]} />
+
+  <section class="container founding" aria-labelledby="founding-title">
+    <h2 id="founding-title" class="page-title">Установчі документи</h2>
+    <ul class="grid">
+      {
+        docs.map((d) => (
+          <li>
+            <DocumentCard {...d} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <OrdersList />
+  <AntiCorruption />
+</BaseLayout>
+
+<style>
+  .founding {
+    padding-top: 56px;
+    padding-bottom: 24px;
+  }
+  h2 {
+    margin-bottom: 24px;
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .grid li {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+</style>

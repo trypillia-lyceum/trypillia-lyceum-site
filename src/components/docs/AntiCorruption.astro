@@ -1,0 +1,62 @@
+---
+import BigSpiral from '../ornaments/BigSpiral.astro';
+import { getSettings } from '../../lib/content';
+const s = await getSettings();
+---
+
+{
+  s.antiCorruptionUrl && (
+    <section class="container wrap" aria-labelledby="anti-title">
+      <div class="dark-panel on-dark anti">
+        <BigSpiral size={220} position="right: -50px; top: -60px" />
+        <div class="text">
+          <h2 id="anti-title" class="eyebrow">
+            Протидія корупції
+          </h2>
+          <p>Якщо ви стали свідком вимагання коштів або фактів корупційної діяльності, сміливо повідомляйте про корупційне правопорушення.</p>
+        </div>
+        <a href={s.antiCorruptionUrl} class="btn btn--peach" rel="noopener">
+          Повідомити →
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .wrap {
+    padding-top: 48px;
+    padding-bottom: 80px;
+  }
+  .anti {
+    padding: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .text {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  h2.eyebrow {
+    font-family: var(--f-body);
+    color: var(--c-accent-on-dark);
+  }
+  p {
+    font-size: 19px;
+    max-width: 36rem;
+  }
+  @media (max-width: 640px) {
+    .anti {
+      padding: 24px 20px;
+    }
+    p {
+      font-size: 17px;
+    }
+  }
+</style>

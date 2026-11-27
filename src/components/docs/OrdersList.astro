@@ -1,0 +1,169 @@
+---
+/** Накази та витяги з пошуком на клієнті. */
+import Icon from '../Icon.astro';
+import SpiralMark from '../ornaments/SpiralMark.astro';
+import { getOrders } from '../../lib/content';
+import { formatDateShort } from '../../lib/format';
+
+const orders = await getOrders();
+const kindLabel = { order: 'Наказ', extract: 'Витяг' } as const;
+---
+
+<section id="orders" class="container orders" aria-labelledby="orders-title">
+  <div class="head">
+    <h2 id="orders-title" class="page-title">Накази та витяги</h2>
+    {
+      orders.length > 0 && (
+        <label class="search">
+          Пошук за назвою або номером
+          <input type="search" placeholder="Наприклад, «про зарахування»" data-orders-search autocomplete="off" />
+        </label>
+      )
+    }
+  </div>
+
+  {
+    orders.length > 0 ? (
+      <>
+        <ul class="card list" data-orders-list>
+          {orders.map((o) => (
+            <li data-search={`${o.title} ${o.number} ${kindLabel[o.kind]} ${formatDateShort(o.date)}`.toLowerCase()}>
+              <span class="info">
+                <span class="meta">
+                  <span class="tag">{kindLabel[o.kind]}</span>
+                  <span>
+                    № {o.number} від <time datetime={o.date}>{formatDateShort(o.date)}</time>
+                  </span>
+                </span>
+                <strong>{o.title}</strong>
+              </span>
+              {o.file && (
+                <a href={o.file} class="btn btn--dark btn--sm" download>
+                  <Icon name="download" size={18} strokeWidth={2.2} color="currentColor" />
+                  Завантажити<span class="visually-hidden">: {o.title}</span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p class="no-results" data-orders-empty hidden role="status">
+          Нічого не знайдено. Спробуйте інше слово або номер.
+        </p>
+      </>
+    ) : (
+      <div class="empty-state">
+        <SpiralMark width={64} height={40} strokeWidth={4} dots={false} />
+        <strong>Тут з’являтимуться накази та витяги</strong>
+        <span class="muted">Кожен документ матиме номер, дату й файл для завантаження. Найновіші показуватимуться першими.</span>
+      </div>
+    )
+  }
+</section>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-orders-search]');
+  const list = document.querySelector('[data-orders-list]');
+  const empty = document.querySelector<HTMLElement>('[data-orders-empty]');
+  if (input && list && empty) {
+    const items = Array.from(list.querySelectorAll<HTMLElement>('li'));
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase().replace(/[«»"]/g, '');
+      let shown = 0;
+      for (const li of items) {
+        const match = !q || (li.dataset.search ?? '').includes(q);
+        li.hidden = !match;
+        if (match) shown++;
+      }
+      empty.hidden = shown > 0;
+      (list as HTMLElement).hidden = shown === 0;
+    });
+  }
+</script>
+
+<style>
+  .orders {
+    padding-top: 48px;
+    padding-bottom: 24px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 20px;
+  }
+  .search {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--c-text-2);
+    flex: 0 1 360px;
+  }
+  input {
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--c-line-strong);
+    background: var(--c-surface);
+    color: var(--c-text);
+    min-height: 48px;
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+  }
+  .list li + li {
+    border-top: 1px solid var(--c-line-soft);
+  }
+  .list li[hidden] {
+    display: none;
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 14px;
+    color: var(--c-text-3);
+  }
+  .no-results {
+    padding: 24px;
+    text-align: center;
+    color: var(--c-text-2);
+  }
+  .empty-state strong {
+    font-size: 18px;
+  }
+  .muted {
+    color: var(--c-text-3);
+    max-width: 30rem;
+  }
+  @media (max-width: 640px) {
+    .search {
+      flex-basis: 100%;
+    }
+    .list li {
+      padding: 18px 20px;
+    }
+  }
+</style>

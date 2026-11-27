@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Avatar from '../components/Avatar.astro';
+import { getTeachers, TEACHER_GROUPS } from '../lib/content';
+
+const teachers = await getTeachers();
+const groups = TEACHER_GROUPS.map((g) => ({
+  ...g,
+  people: teachers.filter((t) => t.group === g.key),
+})).filter((g) => g.people.length > 0);
+const lead = 'Тут ви можете познайомитись із педагогами нашої школи — фахівцями своєї справи, які забезпечують якісну освіту.';
+---
+
+<BaseLayout title="Педагогічний колектив" description={lead}>
+  <PageHero title="Педагогічний колектив" {lead} crumbs={[{ label: 'Колектив' }]} />
+  {
+    groups.map((g) => (
+      <section class="container group" aria-labelledby={`g-${g.key}`}>
+        <div class="group-head">
+          <h2 id={`g-${g.key}`}>{g.title}</h2>
+          <span class="count" aria-label={`${g.people.length} осіб`}>
+            {g.people.length}
+          </span>
+        </div>
+        <ul class="people">
+          {g.people.map((p) => (
+            <li class="card person">
+              <Avatar name={p.name} photo={p.photo} size={60} tone={g.key === 'admin' ? 'accent' : 'light'} />
+              <span class="who">
+                <strong>{p.name}</strong>
+                {p.role && <span>{p.role}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <div class="spacer"></div>
+</BaseLayout>
+
+<style>
+  .group {
+    padding-top: 56px;
+    padding-bottom: 8px;
+  }
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    font-weight: 700;
+    font-size: 26px;
+  }
+  .count {
+    font-family: var(--f-head);
+    font-size: 15px;
+    color: var(--c-accent);
+  }
+  .people {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .person {
+    flex: 1 1 270px;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 22px;
+    padding: 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .who strong {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .who span {
+    font-size: 14px;
+    color: var(--c-text-3);
+  }
+  .spacer {
+    height: 80px;
+  }
+  @media (max-width: 640px) {
+    .group {
+      padding-top: 40px;
+    }
+    h2 {
+      font-size: 22px;
+    }
+  }
+</style>
