@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpiralMark from '../components/ornaments/SpiralMark.astro';
+---
+
+<BaseLayout title="Сторінку не знайдено" description="Такої сторінки на сайті немає.">
+  <section class="container nf">
+    <SpiralMark width={180} height={60} />
+    <p class="code">404</p>
+    <h1>Сторінку не знайдено</h1>
+    <p class="text">Можливо, її перенесли або в адресі помилка. Спробуйте почати з головної.</p>
+    <div class="actions">
+      <a href="/" class="btn btn--dark">На головну</a>
+      <a href="/students#lessons" class="btn btn--outline">Розклад уроків</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-top: 88px;
+    padding-bottom: 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+  .code {
+    font-family: var(--f-head);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    color: var(--c-accent);
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.15;
+  }
+  .text {
+    color: var(--c-text-2);
+    max-width: 30rem;
+    font-size: 18px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 8px;
+  }
+</style>

@@ -18,6 +18,6 @@ export function renderMarkdoc(node: unknown) {
     },
   });
   // Корінь документа Markdoc рендериться як <article>; сторінка вже має свій <article>, тож беремо лише вміст.
-  const children = Markdoc.Tag.isTag(tree) ? tree.children : [tree];
-  return Markdoc.renderers.html(children);
+  if (Markdoc.Tag.isTag(tree)) return tree.children.map((c) => Markdoc.renderers.html(c)).join('');
+  return Markdoc.renderers.html(tree);
 }

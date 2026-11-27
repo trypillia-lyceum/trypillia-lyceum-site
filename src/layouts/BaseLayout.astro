@@ -29,6 +29,29 @@ const fullTitle = title ? `${title} — ${s.shortName}` : s.shortName;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: ogImage ?? building, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
+
+// Структуровані дані для пошукових систем (лише на головній)
+const isHome = Astro.url.pathname === '/';
+const jsonLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'School',
+      name: s.fullName,
+      alternateName: s.shortName,
+      url: new URL('/', Astro.site).toString(),
+      logo: new URL('/logo.svg', Astro.site).toString(),
+      image: ogUrl.toString(),
+      email: s.email || undefined,
+      telephone: s.phone || undefined,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: s.address,
+        addressRegion: s.region || undefined,
+        addressCountry: 'UA',
+      },
+      sameAs: s.facebookUrl ? [s.facebookUrl] : undefined,
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -53,6 +76,7 @@ const ogUrl = new URL(og.src, Astro.site);
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти до змісту</a>
