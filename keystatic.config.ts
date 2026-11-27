@@ -88,7 +88,7 @@ export default config({
       schema: {
         title: fields.slug({
           name: { label: 'Заголовок', validation: { isRequired: true } },
-          slug: { label: 'Адреса сторінки', description: 'Латиницею, створюється автоматично' },
+          slug: { label: 'Адреса сторінки', description: 'Латиницею, створюється автоматично з заголовка' },
         }),
         date: fields.date({ label: 'Дата', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
         summary: fields.text({
@@ -132,7 +132,7 @@ export default config({
         date: fields.date({ label: 'Дата', validation: { isRequired: true } }),
         title: fields.slug({
           name: { label: 'Назва', validation: { isRequired: true } },
-          slug: { label: 'Технічна назва файлу' },
+          slug: { label: 'Технічна назва (латиницею)', description: 'Створюється автоматично. Після створення краще не змінювати.' },
         }),
         file: fields.file({ label: 'PDF-файл', ...pdfDir('orders'), validation: { isRequired: true } }),
       },
@@ -145,7 +145,10 @@ export default config({
       format: 'yaml',
       columns: ['title', 'order'],
       schema: {
-        title: fields.slug({ name: { label: 'Назва', validation: { isRequired: true } } }),
+        title: fields.slug({
+          name: { label: 'Назва', validation: { isRequired: true } },
+          slug: { label: 'Технічна назва (латиницею)', description: 'Створюється автоматично. Після створення краще не змінювати.' },
+        }),
         tag: fields.text({ label: 'Мітка', description: 'Коротке слово над назвою: Статут, Положення…' }),
         description: fields.text({ label: 'Опис', multiline: true }),
         link: fields.url({ label: 'Посилання', description: 'Наприклад, на Google Docs. Або завантажте файл нижче.' }),
@@ -173,6 +176,7 @@ export default config({
       schema: {
         name: fields.slug({
           name: { label: 'Прізвище, ім’я, по батькові', validation: { isRequired: true } },
+          slug: { label: 'Технічна назва (латиницею)', description: 'Створюється автоматично. Після створення краще не змінювати.' },
         }),
         role: fields.text({
           label: 'Посада / предмети',
@@ -202,6 +206,7 @@ export default config({
       schema: {
         name: fields.slug({
           name: { label: 'Клас', description: 'Наприклад: 1, 5, 9-А, 11', validation: { isRequired: true } },
+          slug: { label: 'Технічна назва (латиницею)', description: 'Створюється автоматично. Після створення краще не змінювати.' },
         }),
         shift: fields.select({
           label: 'Зміна',
