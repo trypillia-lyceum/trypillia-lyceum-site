@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Документи — Трипільський ліцей</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C2230}a:hover{color:#A3461F}
+</style>
+</helmet>
+<div style="font-family: 'Manrope', system-ui, sans-serif; background: #F7F4EE; color: #1C2230; font-size: 16px; line-height: 1.55">
+
+<header style="border-bottom: 1px solid #E2DBCE; background: #F7F4EE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #1C2230">
+<svg width="52" height="52" viewBox="0 0 120 120" role="img" aria-label="Логотип ліцею"><circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#1C2230" stroke-width="4.5"></circle><path d="M63 56 A3 3 0 0 1 57 56 A6 6 0 0 1 69 56 A9 9 0 0 1 51 56 A12 12 0 0 1 75 56" fill="none" stroke="{{accent}}" stroke-width="4.5" stroke-linecap="round"></path><g stroke="{{accent}}" stroke-width="4.5" stroke-linecap="round"><path d="M39 56 L31 56"></path><path d="M41.8 45.5 L34.9 41.5"></path><path d="M49.5 37.8 L45.5 30.9"></path><path d="M60 35 L60 27"></path><path d="M70.5 37.8 L74.5 30.9"></path><path d="M78.2 45.5 L85.1 41.5"></path><path d="M81 56 L89 56"></path></g><g fill="none" stroke="#1C2230" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 78 Q42 70 60 78 Q78 70 96 78"></path><path d="M24 87 Q42 79 60 87 Q78 79 96 87"></path><path d="M60 78 L60 87"></path></g></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 18px">Трипільський ліцей</span><span style="font-size: 13px; color: #5A5F6B">Українська міська рада · Обухівський р-н</span></span>
+</a>
+<nav aria-label="Головне меню" style="display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; font-weight: 600; font-size: 15px">
+<a href="Main.dc.html" style="text-decoration: none">Головна</a>
+<a href="Team.dc.html" style="text-decoration: none">Колектив</a>
+<a href="Docs.dc.html" style="text-decoration: none; color: {{accent}}; border-bottom: 2px solid {{accent}}; padding-bottom: 2px">Документи</a>
+<a href="Students.dc.html" style="text-decoration: none">Учням і батькам</a>
+<a href="Contacts.dc.html" style="text-decoration: none">Контакти</a>
+</nav>
+</div>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; color: #5A5F6B"><a href="Main.dc.html" style="color: #5A5F6B">Головна</a> / Документи</span>
+<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1">Прозорість діяльності</h1>
+<p style="margin: 0; font-size: 19px; color: #3D4250; max-width: 40rem">Тут ви можете ознайомитись із ключовими документами, які регламентують діяльність нашого закладу освіти.</p>
+</section>
+
+<div style="border-top: 1px solid #E2DBCE; border-bottom: 1px solid #E2DBCE; padding: 10px 0; background: #F2EDE3">
+<svg width="100%" height="34" aria-hidden="true" style="display: block">
+<defs><pattern id="bandDocs" width="48" height="34" patternUnits="userSpaceOnUse"><g transform="translate(-6 -13) scale(0.5)"><path d="M46 60 A4 4 0 0 1 38 60 A8 8 0 0 1 54 60 A12 12 0 0 1 30 60 A16 16 0 0 1 62 60 A16 16 0 0 0 94 60 A12 12 0 0 0 70 60 A8 8 0 0 0 86 60 A4 4 0 0 0 78 60" fill="none" stroke="{{accent}}" stroke-width="4" stroke-linecap="round"></path></g><circle cx="44" cy="17" r="2" fill="{{accent}}"></circle></pattern></defs>
+<rect width="100%" height="34" fill="url(#bandDocs)"></rect>
+</svg>
+</div>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 24px">
+<h2 style="margin: 0 0 24px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 28px">Установчі документи</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="5">
+<div style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E2DBCE; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg>
+<span style="font-size: 13px; font-weight: 700; color: #5A5F6B; background: #F2EDE3; border-radius: 999px; padding: 4px 12px">{{d.tag}}</span>
+</div>
+<h3 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3">{{d.title}}</h3>
+<p style="margin: 0; color: #3D4250; flex: 1 1 auto">{{d.meta}}</p>
+<sc-if value="{{d.url}}" hint-placeholder-val="{{ true }}">
+<a href="{{d.url}}" style="align-self: flex-start; text-decoration: none; background: #1C2230; color: #F7F4EE; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 15px">{{d.action}} →</a>
+</sc-if>
+<sc-if value="{{d.soon}}" hint-placeholder-val="{{ false }}">
+<span style="align-self: flex-start; border: 1.5px dashed #C9BFAE; color: #5A5F6B; padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 15px">Незабаром</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: space-between; align-items: end; margin-bottom: 20px">
+<h2 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 28px">Накази та витяги</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3D4250; flex: 0 1 360px">Пошук за назвою або номером
+<input type="search" placeholder="Наприклад, «про зарахування»" style="font: inherit; font-weight: 500; padding: 12px 16px; border-radius: 14px; border: 1px solid #D6CDBD; background: #FFFFFF; color: #1C2230"></input>
+</label>
+</div>
+<div style="background: #FFFFFF; border: 1.5px dashed #C9BFAE; border-radius: 24px; padding: 48px 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg width="64" height="40" viewBox="0 0 120 40" aria-hidden="true"><g transform="translate(-2 -40)"><path d="M46 60 A4 4 0 0 1 38 60 A8 8 0 0 1 54 60 A12 12 0 0 1 30 60 A16 16 0 0 1 62 60 A16 16 0 0 0 94 60 A12 12 0 0 0 70 60 A8 8 0 0 0 86 60 A4 4 0 0 0 78 60" fill="none" stroke="{{accent}}" stroke-width="4" stroke-linecap="round"></path></g></svg>
+<strong style="font-size: 18px">Тут з’являтимуться накази та витяги</strong>
+<span style="color: #5A5F6B; max-width: 30rem">Кожен документ матиме номер, дату й файл для завантаження. Найновіші показуватимуться першими.</span>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px">
+<div style="background: #1C2230; color: #F7F4EE; border-radius: 24px; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; position: relative; overflow: hidden">
+<svg width="220" height="220" viewBox="0 0 120 120" aria-hidden="true" style="position: absolute; right: -50px; top: -60px; opacity: 0.12"><path d="M64 60 A4 4 0 0 1 56 60 A8 8 0 0 1 72 60 A12 12 0 0 1 48 60 A16 16 0 0 1 80 60 A20 20 0 0 1 40 60 A24 24 0 0 1 88 60 A28 28 0 0 1 32 60" fill="none" stroke="#F0B48F" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #F0B48F">Протидія корупції</span>
+<p style="margin: 0; font-size: 19px; max-width: 36rem">Якщо ви стали свідком вимагання коштів або фактів корупційної діяльності, сміливо повідомляйте про корупційне правопорушення.</p>
+</div>
+<a href="https://nazk.gov.ua/uk/zapobigannya-ta-vyyavlennya-koruptsiyi/" style="text-decoration: none; background: #F0B48F; color: #1C2230; padding: 15px 28px; border-radius: 999px; font-weight: 700">Повідомити →</a>
+</div>
+</section>
+
+<footer style="background: #1C2230; color: #E9E4DA">
+<svg width="100%" height="44" aria-hidden="true" style="display: block; background: {{accent}}">
+<defs><pattern id="bandFooterDocs" width="64" height="44" patternUnits="userSpaceOnUse"><path d="M0 22 C 16 4, 32 4, 32 22 S 48 40, 64 22" fill="none" stroke="#F7F4EE" stroke-opacity="0.55" stroke-width="2.5"></path><path d="M24 14 A4 4 0 1 1 30 18" fill="none" stroke="#F7F4EE" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"></path><path d="M40 30 A4 4 0 1 1 34 26" fill="none" stroke="#F7F4EE" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"></path></pattern></defs>
+<rect width="100%" height="44" fill="url(#bandFooterDocs)"></rect>
+</svg>
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 15px">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 700; color: #F7F4EE">Трипільський ліцей</span>
+<span>вул. Шевченка, 102, с. Трипілля · 33216@ukr.net</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#A3461F","options":["#A3461F","#2B4C8C","#2F6B4F","#7A3B69"]},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const docs = [
+      { tag: "Статут", title: "Статут закладу", meta: "Рішення 43 (позачергової) сесії Української міської ради 8 скликання від 18.10.2024 № 163", url: "https://docs.google.com/document/d/1JOmdP1GTP9m0fFOvOak-H3Z9xx8qZRKY/edit", action: "Переглянути", soon: false },
+      { tag: "Положення", title: "Положення про академічну доброчесність", meta: "Принципи академічної доброчесності для учнів і педагогів ліцею", url: "https://docs.google.com/document/d/1fuiAM7wjcfOmsiJyuq6jsdyQIQp2pSBG/edit", action: "Переглянути", soon: false },
+      { tag: "Програма", title: "Освітня програма", meta: "Трипільський ліцей Української міської ради Обухівського району Київської області на 2024/2025 навчальний рік", url: "https://docs.google.com/document/d/10FuQifFwbvPbRzFBFu_QCQtITEAfNtuc/edit", action: "Переглянути", soon: false },
+      { tag: "Підручники", title: "Результати вибору підручників", meta: "Електронні версії оригінал-макетів підручників для 1, 2, 3 та 8 класів", url: "https://drive.google.com/drive/folders/1RXZ9f6njHsjWjcMPpbYOW0HjbZc5gBes", action: "Відкрити папку", soon: false },
+      { tag: "Прийом", title: "Правила прийому учнів", meta: "Порядок та умови зарахування учнів до нашого закладу освіти згідно з чинним законодавством", url: "", action: "", soon: true }
+    ];
+    return { accent: this.props.accent ?? '#A3461F', docs };
+  }
+}
+</script>
+</body>
+</html>
