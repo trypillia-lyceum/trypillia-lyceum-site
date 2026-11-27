@@ -1,10 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import QuickLinks from '../components/home/QuickLinks.astro';
+import AlarmRules from '../components/AlarmRules.astro';
+import NewsBlock from '../components/home/NewsBlock.astro';
+import AboutBlock from '../components/home/AboutBlock.astro';
+import DocsPreview from '../components/home/DocsPreview.astro';
+import Resources from '../components/home/Resources.astro';
+import SpiralStrip from '../components/ornaments/SpiralStrip.astro';
+import SpiralDivider from '../components/ornaments/SpiralDivider.astro';
+import { getHome } from '../lib/content';
+
+const home = await getHome();
 ---
 
-<BaseLayout footer="full">
-  <section class="container" style="padding-block: 64px">
-    <h1>Трипільський ліцей</h1>
-    <p>Тестова сторінка — сайт будується.</p>
+<BaseLayout description={home.subtitle || undefined} footer="full">
+  <Hero />
+  <SpiralStrip />
+  <section class="container students" aria-label="Учням і батькам">
+    <QuickLinks />
+    <div class="alarm-wrap"><AlarmRules /></div>
   </section>
+  <NewsBlock />
+  <div class="divider-wrap"><SpiralDivider /></div>
+  <AboutBlock />
+  <DocsPreview />
+  <Resources />
 </BaseLayout>
+
+<style>
+  .students {
+    padding-top: 56px;
+    padding-bottom: 24px;
+  }
+  .alarm-wrap {
+    margin-top: 24px;
+  }
+  .divider-wrap {
+    margin-top: 72px;
+  }
+</style>

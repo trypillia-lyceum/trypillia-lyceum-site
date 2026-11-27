@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import building from '../../assets/images/building.jpg';
+import { DOUBLE_SPIRAL } from '../../lib/ornaments';
+import { getHome } from '../../lib/content';
+const home = await getHome();
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="text">
+    {home.eyebrow && <span class="eyebrow">{home.eyebrow}</span>}
+    <h1 id="hero-title">{home.title}</h1>
+    {home.subtitle && <p class="lead">{home.subtitle}</p>}
+    <div class="actions">
+      <a href="#news" class="btn btn--dark">Новини ліцею</a>
+      <a href="/docs" class="btn btn--outline">Документи та прозорість</a>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="panel" aria-hidden="true">
+      <svg width="100%" height="100%" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="#F7F4EE" stroke-linecap="round">
+          <g transform="translate(200 170) scale(2.9) translate(-62 -60)" stroke-opacity="0.5">
+            <path d={DOUBLE_SPIRAL} stroke-width="3.5" vector-effect="non-scaling-stroke"></path>
+          </g>
+          <g transform="translate(200 170) scale(3.6) translate(-62 -60)" stroke-opacity="0.18">
+            <path d="M30 60 A16 16 0 0 1 62 60 A16 16 0 0 0 94 60" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+            <path d="M26 60 A20 20 0 0 1 62 60 M62 60 A20 20 0 0 0 98 60" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+          </g>
+          <g stroke-opacity="0.28" stroke-width="2.5">
+            <path d="M0 318 C 25 298, 50 298, 75 318 S 125 338, 150 318 S 200 298, 225 318 S 275 338, 300 318 S 350 298, 375 318 S 425 338, 450 318"></path>
+            <path d="M0 342 C 25 322, 50 322, 75 342 S 125 362, 150 342 S 200 322, 225 342 S 275 362, 300 342 S 350 322, 375 342 S 425 362, 450 342"></path>
+          </g>
+          <g fill="#F7F4EE" stroke="none" fill-opacity="0.35">
+            <circle cx="37" cy="34" r="5"></circle><circle cx="63" cy="34" r="5"></circle><circle cx="89" cy="34" r="5"></circle>
+            <circle cx="311" cy="34" r="5"></circle><circle cx="337" cy="34" r="5"></circle><circle cx="363" cy="34" r="5"></circle>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <Image src={building} alt="Будівля Трипільського ліцею" widths={[480, 720, 1000]} sizes="(max-width: 960px) 90vw, 520px" class="photo" loading="eager" fetchpriority="high" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: 72px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+  }
+  .text {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .eyebrow {
+    font-size: 14px;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    font-size: 20px;
+    color: var(--c-text-2);
+    max-width: 34rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .visual {
+    flex: 1 1 420px;
+    min-width: 0;
+    position: relative;
+    height: 460px;
+  }
+  .panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 66%;
+    height: 300px;
+    border-radius: var(--r-xl);
+    background: var(--c-accent);
+    overflow: hidden;
+  }
+  .panel svg {
+    display: block;
+  }
+  .photo {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 90%;
+    height: 330px;
+    border-radius: var(--r-lg);
+    border: 6px solid var(--c-bg);
+    object-fit: cover;
+    object-position: center 60%;
+    box-shadow: var(--shadow-photo);
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 40px;
+      padding-bottom: 40px;
+      gap: 32px;
+    }
+    .text {
+      flex-basis: 100%;
+    }
+    .lead {
+      font-size: 18px;
+    }
+    .visual {
+      flex-basis: 100%;
+      height: 320px;
+    }
+    .panel {
+      height: 200px;
+    }
+    .photo {
+      height: 230px;
+    }
+  }
+</style>

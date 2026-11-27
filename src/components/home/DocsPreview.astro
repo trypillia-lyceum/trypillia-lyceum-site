@@ -1,0 +1,121 @@
+---
+import { getDocuments, getSettings } from '../../lib/content';
+import { docHref, isExternal } from '../../lib/format';
+
+const [docs, s] = await Promise.all([getDocuments(), getSettings()]);
+const items = docs.filter((d) => d.showOnHome);
+---
+
+<section id="docs" class="container docs" aria-labelledby="docs-title">
+  <div class="head">
+    <h2 id="docs-title" class="section-title">Прозорість діяльності</h2>
+    <a href="/docs" class="link-accent">Усі документи →</a>
+  </div>
+  <p class="intro">Ключові документи, які регламентують діяльність нашого закладу освіти.</p>
+  {
+    items.length > 0 && (
+      <ul class="card list">
+        {items.map((d) => {
+          const href = docHref(d);
+          return (
+            <li>
+              <span class="info">
+                <strong>{d.title}</strong>
+                <span>{d.homeDescription || d.description}</span>
+              </span>
+              {d.soon || !href ? (
+                <a href="/docs" class="link-accent">
+                  Незабаром
+                </a>
+              ) : (
+                <a href={href} class="link-accent" rel={isExternal(href) ? 'noopener' : undefined}>
+                  Переглянути<span class="visually-hidden">: {d.title}</span>
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+  {
+    s.antiCorruptionUrl && (
+      <div class="anti">
+        <span>
+          <strong>Протидія корупції.</strong> <span class="muted">Стали свідком вимагання коштів? Повідомте про це.</span>
+        </span>
+        <a href={s.antiCorruptionUrl} class="link-accent" rel="noopener">
+          Повідомити НАЗК →
+        </a>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .docs {
+    padding-top: 72px;
+    padding-bottom: 24px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 12px;
+  }
+  .intro {
+    margin-bottom: 24px;
+    color: var(--c-text-2);
+    max-width: 40rem;
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+  }
+  .list li + li {
+    border-top: 1px solid var(--c-line-soft);
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1 1 300px;
+  }
+  .info span {
+    font-size: 14px;
+    color: var(--c-text-3);
+  }
+  .anti {
+    margin-top: 16px;
+    padding: 20px 28px;
+    border-radius: var(--r-md);
+    border: 1.5px dashed var(--c-line-dashed);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .muted {
+    color: var(--c-text-2);
+  }
+  @media (max-width: 640px) {
+    .list li,
+    .anti {
+      padding: 18px 20px;
+    }
+  }
+</style>

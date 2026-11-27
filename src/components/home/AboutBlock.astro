@@ -1,0 +1,133 @@
+---
+/** «Що для нас важливо» + «Адміністрація». */
+import Avatar from '../Avatar.astro';
+import { getHome, getTeachers } from '../../lib/content';
+import { primaryRole } from '../../lib/format';
+
+const [home, teachers] = await Promise.all([getHome(), getTeachers()]);
+const admins = teachers.filter((t) => t.group === 'admin');
+const values = home.values.filter(Boolean);
+---
+
+<section id="about" class="container about">
+  {
+    values.length > 0 && (
+      <div class="values">
+        <h2 class="section-title">Що для нас важливо</h2>
+        <ol>
+          {values.map((v, i) => (
+            <li>
+              <span class="n" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              {v}
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+  {
+    admins.length > 0 && (
+      <div class="admins">
+        <h2 class="section-title">Адміністрація</h2>
+        <ul>
+          {admins.map((p, i) => (
+            <li class="card person">
+              <Avatar name={p.name} photo={p.photo} size={56} tone={i === 0 ? 'accent' : 'dark'} />
+              <span class="who">
+                <strong>{p.name}</strong>
+                <span>{primaryRole(p.role)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <a href="/team" class="link-accent">
+          Весь педагогічний колектив →
+        </a>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .about {
+    padding-top: 48px;
+    padding-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .values {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--c-line-strong);
+  }
+  ol li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--c-line-strong);
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    gap: 16px;
+  }
+  .n {
+    color: var(--c-accent);
+    font-family: var(--f-head);
+    font-size: 14px;
+    padding-top: 3px;
+  }
+  .admins {
+    flex: 1.4 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .admins ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-self: stretch;
+  }
+  .person {
+    flex: 1 1 240px;
+    min-width: 0;
+    border-radius: var(--r-md);
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .who strong {
+    font-size: 16px;
+  }
+  .who span {
+    font-size: 14px;
+    color: var(--c-text-3);
+  }
+  @media (max-width: 640px) {
+    .values,
+    .admins {
+      flex-basis: 100%;
+    }
+  }
+</style>

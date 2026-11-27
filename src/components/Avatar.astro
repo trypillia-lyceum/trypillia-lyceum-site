@@ -1,0 +1,59 @@
+---
+/** Фото педагога або, якщо фото немає, кружечок з ініціалами. */
+import { Image } from 'astro:assets';
+import { initials } from '../lib/format';
+import { resolveImage } from '../lib/content';
+
+interface Props {
+  name: string;
+  photo?: string | null;
+  size?: number;
+  tone?: 'accent' | 'dark' | 'light';
+}
+const { name, photo, size = 60, tone = 'light' } = Astro.props;
+const img = resolveImage(photo);
+---
+
+{
+  img ? (
+    <Image src={img} alt={`Фото: ${name}`} width={size * 2} height={size * 2} fit="cover" class="avatar photo" style={`--s:${size}px`} />
+  ) : (
+    <span class:list={['avatar', 'initials', tone]} style={`--s:${size}px`} aria-hidden="true">
+      {initials(name)}
+    </span>
+  )
+}
+
+<style>
+  .avatar {
+    flex: 0 0 var(--s);
+    width: var(--s);
+    height: var(--s);
+    border-radius: var(--r-pill);
+  }
+  .photo {
+    object-fit: cover;
+    background: var(--c-bg-band);
+  }
+  .initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--f-head);
+    font-weight: 500;
+    font-size: calc(var(--s) * 0.28);
+  }
+  .accent {
+    background: var(--c-accent);
+    color: #fff;
+  }
+  .dark {
+    background: var(--c-dark);
+    color: #fff;
+  }
+  .light {
+    background: var(--c-bg-band);
+    color: var(--c-text);
+    border: 1.5px solid var(--c-line-strong);
+  }
+</style>

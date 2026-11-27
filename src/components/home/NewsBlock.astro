@@ -1,0 +1,93 @@
+---
+import NewsCard from '../news/NewsCard.astro';
+import SpiralMark from '../ornaments/SpiralMark.astro';
+import { getNews, getSettings } from '../../lib/content';
+
+const [news, s] = await Promise.all([getNews(), getSettings()]);
+const latest = news.slice(0, 3);
+---
+
+<section id="news" class="container news" aria-labelledby="news-title">
+  <div class="head">
+    <h2 id="news-title" class="section-title">Новини та події</h2>
+    {latest.length > 0 && <a href="/news" class="link-accent">Усі новини →</a>}
+  </div>
+  {
+    latest.length > 0 ? (
+      <ul class="grid">
+        {latest.map((n) => (
+          <li>
+            <NewsCard {...n} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="empty">
+        <SpiralMark width={180} height={60} />
+        <strong>Новини скоро з’являться</strong>
+        <p>Тут ми розповідатимемо про події, свята й досягнення наших учнів. А поки — зазирайте до нашої групи у Facebook.</p>
+        {s.facebookUrl && (
+          <a href={s.facebookUrl} class="btn btn--dark" rel="noopener">
+            Ми у Facebook →
+          </a>
+        )}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .news {
+    padding-top: 72px;
+    padding-bottom: 24px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 28px;
+  }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+  }
+  .empty {
+    background: var(--c-surface);
+    border: 1.5px dashed var(--c-line-dashed);
+    border-radius: var(--r-xl);
+    padding: 56px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .empty strong {
+    font-family: var(--f-head);
+    font-weight: 500;
+    font-size: 24px;
+  }
+  .empty p {
+    color: var(--c-text-2);
+    max-width: 30rem;
+    font-size: 17px;
+  }
+  .empty .btn {
+    margin-top: 6px;
+    padding: 13px 24px;
+  }
+  @media (max-width: 640px) {
+    .news {
+      padding-top: 56px;
+    }
+    .empty {
+      padding: 40px 20px;
+    }
+  }
+</style>

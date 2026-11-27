@@ -1,0 +1,68 @@
+---
+import Icon from '../Icon.astro';
+const items = [
+  { href: '/students#lessons', icon: 'calendar', title: 'Розклад уроків', text: 'Актуальний розклад для всіх класів' },
+  { href: '/students#bells', icon: 'bell', title: 'Розклад дзвінків', text: 'Початок і кінець уроків, перерви' },
+  { href: '/students#bus', icon: 'bus', title: 'Шкільний автобус', text: 'Розклад руху та зупинки' },
+  { href: '/docs#orders', icon: 'doc', title: 'Накази та витяги', text: 'Офіційні документи ліцею' },
+] as const;
+---
+
+<ul class="quick" aria-label="Швидкі посилання">
+  {
+    items.map((i) => (
+      <li>
+        <a href={i.href} class="card quick-card">
+          <Icon name={i.icon} />
+          <span class="title">{i.title}</span>
+          <span class="text">{i.text}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .quick {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  li {
+    flex: 1 1 240px;
+    min-width: 0;
+    display: flex;
+  }
+  .quick-card {
+    flex: 1;
+    text-decoration: none;
+    border-radius: var(--r-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .quick-card:hover {
+    border-color: var(--c-accent);
+    transform: translateY(-2px);
+  }
+  .title {
+    font-family: var(--f-head);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--c-text);
+  }
+  .text {
+    font-size: 14px;
+    color: var(--c-text-3);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .quick-card:hover {
+      transform: none;
+    }
+  }
+</style>

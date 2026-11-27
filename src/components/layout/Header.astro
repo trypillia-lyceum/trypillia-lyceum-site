@@ -188,9 +188,35 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       align-self: flex-start;
     }
   }
-  @media (max-width: 420px) {
+  @media (max-width: 960px) {
+    :global(.menu-js) .inner {
+      gap: 12px;
+    }
+  }
+  @media (max-width: 480px) {
     .brand-sub {
       display: none;
+    }
+    .brand {
+      gap: 10px;
+    }
+    .brand :global(svg) {
+      width: 44px;
+      height: 44px;
+    }
+    .brand-name {
+      font-size: 16px;
+    }
+    :global(.menu-js) .burger {
+      padding: 0 14px;
+    }
+    .burger-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
   }
 </style>
