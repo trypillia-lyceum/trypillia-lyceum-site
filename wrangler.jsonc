@@ -10,7 +10,10 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Адмінку й її API завжди обробляє Worker. Без цього Cloudflare на переходи
+    // з браузера (навігаційні запити) одразу віддає 404.html і не викликає Worker.
+    "run_worker_first": ["/keystatic*", "/api/*"]
   },
   "observability": { "enabled": true }
 }
