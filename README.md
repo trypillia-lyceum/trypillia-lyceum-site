@@ -149,6 +149,7 @@ npm run dev
 - **Додати поле в адмінку:** `keystatic.config.ts` (схема) → `src/lib/content.ts` / відповідний компонент (вивід).
 - **Власний домен:** див. крок 5 у [docs/DEPLOY.md](docs/DEPLOY.md).
 - **Оновити залежності:** `npm outdated`, далі `npm update`, `npm run check && npm run build`, і закомітьте зміни. Cloudflare збере сайт так само.
+- **`package-lock.json` оновлюйте тією версією npm, що в Cloudflare** (зараз 10.9.2): `npx npm@10.9.2 install`. Lock-файл, створений npm 11, може не пройти `npm ci` у Cloudflare (помилка `Missing: @emnapi/... from lock file`). Перевірка перед комітом: `npx npm@10.9.2 ci --dry-run`.
 - **Відкотити помилкову зміну редактора:** GitHub → Commits → потрібний коміт → **Revert** (або `git revert <коміт>`), і сайт перезбереться сам.
 
 ## Відомі нюанси
