@@ -1,9 +1,10 @@
 ---
 import Logo from '../Logo.astro';
 import { getSettings } from '../../lib/content';
+import { cleanPath } from '../../lib/format';
 
 const s = await getSettings();
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = cleanPath(Astro.url.pathname);
 
 const links = [
   { href: '/team', label: 'Колектив' },

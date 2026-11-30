@@ -12,6 +12,7 @@ import TopBar from '../components/layout/TopBar.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import { getSettings } from '../lib/content';
+import { cleanPath } from '../lib/format';
 import building from '../assets/images/building.jpg';
 
 interface Props {
@@ -26,12 +27,13 @@ interface Props {
 const s = await getSettings();
 const { title, description = s.fullName, ogImage, ogType = 'website', footer = 'compact' } = Astro.props;
 const fullTitle = title ? `${title} — ${s.shortName}` : s.shortName;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const pagePath = cleanPath(Astro.url.pathname);
+const canonical = new URL(pagePath, Astro.site);
 const og = await getImage({ src: ogImage ?? building, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
 
 // Структуровані дані для пошукових систем (лише на головній)
-const isHome = Astro.url.pathname === '/';
+const isHome = pagePath === '/';
 const jsonLd = isHome
   ? {
       '@context': 'https://schema.org',

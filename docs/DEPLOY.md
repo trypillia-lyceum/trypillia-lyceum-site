@@ -121,7 +121,7 @@ openssl rand -hex 32
 | --- | --- |
 | `NODE_VERSION` | `24` (якщо ще не додано на кроці 1) |
 | `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | slug застосунку з кроку 2 |
-| `SITE_URL` | `<АДРЕСА>` (потрібна для sitemap і прев'ю в соцмережах) |
+| `SITE_URL` | **можна не задавати**: адреса `https://trypillia-lyceum-site.33216.workers.dev` уже вписана в `astro.config.mjs`. Потрібна лише для власного домену (крок 5) |
 
 ### 3.3. Перезібрати сайт
 

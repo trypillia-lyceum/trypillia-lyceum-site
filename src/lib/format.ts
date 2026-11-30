@@ -40,3 +40,9 @@ export function docHref(d: { link?: string | null; file?: string | null }) {
 export function isExternal(href: string) {
   return /^https?:\/\//.test(href);
 }
+
+/** Шлях сторінки без «.html» і «/index» ("/team.html" → "/team", "/index.html" → "/"). */
+export function cleanPath(pathname: string) {
+  const p = pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+  return p || '/';
+}

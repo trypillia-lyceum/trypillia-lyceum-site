@@ -7,7 +7,7 @@ import keystatic from '@keystatic/astro';
 
 // Адреса сайту: потрібна для sitemap і Open Graph.
 // Коли з'явиться власний домен, змініть її тут (або змінною SITE_URL у Cloudflare → Build variables).
-const SITE = process.env.SITE_URL || 'https://trypillia-lyceum-site.workers.dev';
+const SITE = process.env.SITE_URL || 'https://trypillia-lyceum-site.33216.workers.dev';
 
 // Локальна розробка (`npm run dev`) працює на звичайному Node.js без Cloudflare-адаптера:
 // так адмінка Keystatic у локальному режимі може записувати файли прямо на диск.
@@ -38,8 +38,10 @@ export default defineConfig({
       filter: (page) => !page.includes('/keystatic'),
     }),
   ],
-  trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  // Сторінки збираються як team.html і відкриваються за адресою /team без перенаправлень
+  // (Cloudflare за замовчуванням переадресовує /team → /team/ для папок team/index.html).
+  trailingSlash: 'never',
+  build: { format: 'file' },
   env: {
     schema: {},
     validateSecrets: false,
